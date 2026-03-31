@@ -1,0 +1,42 @@
+project:
+  name: brats_nca_default
+  output_dir: C:\Users\sakra\Documents\Repositories\outputs
+  seed: 42
+
+data:
+  data_dir: C:\Users\sakra\Documents\Repositories\Data
+  modalities: [t1, t1ce, t2, flair]
+  num_classes: 4
+  patch_size: [64, 64, 64]
+  val_split: 0.15
+  num_workers_train: 4
+  num_workers_val: 2
+  cache_rate_train: 0.1
+  cache_rate_val: 0.1
+  pin_memory: true
+
+model:
+  hidden_channels: 32
+  hidden_dim: 128
+  fire_rate: 0.5
+  nca_steps_train_min: 4
+  nca_steps_train_max: 12
+  nca_steps_eval: 8
+  use_checkpoint: false
+
+train:
+  epochs: 50
+  batch_size: 2
+  grad_accum_steps: 1
+  lr: 3.0e-4
+  weight_decay: 1.0e-5
+  grad_clip: 1.0
+  amp: false
+  amp_dtype: float16
+  tf32: true
+  benchmark: true
+  log_every: 10
+
+inference:
+  sw_batch_size: 2
+  overlap: 0.25

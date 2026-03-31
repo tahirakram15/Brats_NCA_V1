@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Train (T4 config)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/train.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config", "${workspaceFolder}/configs/brats_nca_t4.yaml"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "Infer single case",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/infer.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config", "${workspaceFolder}/configs/brats_nca_t4.yaml",
+        "--checkpoint", "${workspaceFolder}/outputs/best_model.pth",
+        "--t1", "REPLACE_ME",
+        "--t1ce", "REPLACE_ME",
+        "--t2", "REPLACE_ME",
+        "--flair", "REPLACE_ME",
+        "--output", "${workspaceFolder}/outputs/pred.nii.gz"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    }
+  ]
+}

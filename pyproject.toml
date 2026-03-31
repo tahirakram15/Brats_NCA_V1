@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brats-nca"
+version = "0.1.0"
+description = "BraTS 3D segmentation with Neural Cellular Automata"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "OpenAI generated refactor"}]
+dependencies = [
+  "monai>=1.3.0",
+  "nibabel>=5.2.0",
+  "numpy>=1.26.0",
+  "matplotlib>=3.8.0",
+  "PyYAML>=6.0.1",
+  "tqdm>=4.66.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
