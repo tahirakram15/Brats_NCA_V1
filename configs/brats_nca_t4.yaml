@@ -1,16 +1,16 @@
 project:
-  name: brats_nca_t4
-  output_dir: outputs
+  name: brats_nca_vast
+  output_dir: /workspace/brats_nca/outputs
   seed: 42
 
 data:
-  data_dir: ./data/brats2021
-  modalities: [t1n, t1c, t2f, t2w]
+  data_dir: /workspace/data/brats2023/ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData
+  modalities: [t1, t1ce, t2, flair]
   num_classes: 4
   patch_size: [64, 64, 64]
   val_split: 0.15
-  num_workers_train: 2
-  num_workers_val: 1
+  num_workers_train: 0
+  num_workers_val: 0
   cache_rate_train: 0.05
   cache_rate_val: 0.05
   pin_memory: true

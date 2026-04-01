@@ -1,18 +1,18 @@
 project:
-  name: brats_nca_default
-  output_dir: C:\Users\sakra\Documents\Repositories\outputs
+  name: brats_nca_vast
+  output_dir: /workspace/outputs
   seed: 42
 
 data:
-  data_dir: C:\Users\sakra\Documents\Repositories\Data
+  data_dir: /workspace/data/ASNR-MICCAI-BraTS2023-GLI-Challenge-TrainingData
   modalities: [t1, t1ce, t2, flair]
   num_classes: 4
   patch_size: [64, 64, 64]
   val_split: 0.15
-  num_workers_train: 4
-  num_workers_val: 2
-  cache_rate_train: 0.1
-  cache_rate_val: 0.1
+  num_workers_train: 0
+  num_workers_val: 0
+  cache_rate_train: 0.05
+  cache_rate_val: 0.05
   pin_memory: true
 
 model:
@@ -20,23 +20,23 @@ model:
   hidden_dim: 128
   fire_rate: 0.5
   nca_steps_train_min: 4
-  nca_steps_train_max: 12
-  nca_steps_eval: 8
-  use_checkpoint: false
+  nca_steps_train_max: 8
+  nca_steps_eval: 6
+  use_checkpoint: true
 
 train:
   epochs: 50
-  batch_size: 2
-  grad_accum_steps: 1
+  batch_size: 4
+  grad_accum_steps: 2
   lr: 3.0e-4
   weight_decay: 1.0e-5
   grad_clip: 1.0
-  amp: false
+  amp: true
   amp_dtype: float16
   tf32: true
   benchmark: true
   log_every: 10
 
 inference:
-  sw_batch_size: 2
+  sw_batch_size: 1
   overlap: 0.25
