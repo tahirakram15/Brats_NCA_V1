@@ -1,0 +1,43 @@
+project:
+  name: brats_nca_laptop
+  output_dir: ./outputs
+  seed: 42
+
+data:
+  # UPDATE THIS TO POINT TO YOUR BRATS DATA DIRECTORY
+  data_dir: C:\Users\sakra\Documents\Repositories\Data
+  modalities: [t1, t1ce, t2, flair]
+  num_classes: 4
+  patch_size: [64, 64, 64]
+  val_split: 0.15
+  num_workers_train: 0
+  num_workers_val: 0
+  cache_rate_train: 0.00  # disabled to save RAM
+  cache_rate_val: 0.00    # disabled to save RAM
+  pin_memory: false
+
+model:
+  hidden_channels: 32
+  hidden_dim: 128
+  fire_rate: 0.5
+  nca_steps_train_min: 4
+  nca_steps_train_max: 8
+  nca_steps_eval: 6
+  use_checkpoint: false # no checkpointing needed on cpu
+
+train:
+  epochs: 5
+  batch_size: 1
+  grad_accum_steps: 4 # simulate batch size of 4
+  lr: 3.0e-4
+  weight_decay: 1.0e-5
+  grad_clip: 1.0
+  amp: true
+  amp_dtype: bfloat16 # IMPORTANT: CPU explicitly requires bfloat16, not float16
+  tf32: false
+  benchmark: false
+  log_every: 10
+
+inference:
+  sw_batch_size: 1
+  overlap: 0.1
